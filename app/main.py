@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from datetime import datetime
+import csv
+import io
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 
 from app.models import ReportListResponse, ReportPublic, ReportStatus
 from app.reports import query
@@ -26,6 +28,7 @@ def list_reports(
     descending: bool = Query(True, description="Sort descending"),
     offset: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=200),
+    format: str | None = Query(None, description="Output format, e.g. 'csv'"),
 ) -> ReportListResponse:
     """Return a paginated list of reports.
 
@@ -45,8 +48,23 @@ def list_reports(
         raise HTTPException(status_code=400, detail=str(e)) from e
 
     page = rows[offset : offset + limit]
+    results = [ReportPublic.from_internal(r) for r in page]
+
+    if format == "csv":
+        output = io.StringIO()
+        keys = list(ReportPublic.model_fields.keys())
+        writer = csv.DictWriter(output, fieldnames=keys)
+        writer.writeheader()
+        for r in results:
+            writer.writerow(r.model_dump(mode='json'))
+        return Response(
+            content=output.getvalue(),
+            media_type="text/csv",
+            headers={"Content-Disposition": 'attachment; filename="reports.csv"'}
+        )
+
     return ReportListResponse(
-        items=[ReportPublic.from_internal(r) for r in page],
+        items=results,
         total=len(rows),
         offset=offset,
         limit=limit,

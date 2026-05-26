@@ -1,0 +1,7 @@
+id,title,status,owner,amount,created_at
+19,"Marketing spend, Feb",pending,Ben Carter,12067.52,2026-05-20 22:00:00+00:00
+65,Partner referral commissions,approved,Gabriel Rossi,38051.04,2026-05-18 23:00:00+00:00
+72,"CSV with commas, ""quotes"" and newlines
+in the title",rejected,Ben Carter,19964.48,2026-05-18 19:00:00+00:00
+78,Support cost rollup,archived,Hana Tanaka,40180.99,2026-05-18 12:00:00+00:00
+54,Refund pipeline weekly,archived,Farah Habib,49869.98,2026-05-16 02:00:00+00:00

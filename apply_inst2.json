@@ -1,0 +1,70 @@
+﻿{
+  "changeName": "add-csv-export",
+  "changeDir": "C:\\Users\\tiwar\\.gemini\\antigravity\\scratch\\SpecDrivenDevelopmentBase\\openspec\\changes\\add-csv-export",
+  "schemaName": "spec-driven",
+  "contextFiles": {
+    "proposal": "C:\\Users\\tiwar\\.gemini\\antigravity\\scratch\\SpecDrivenDevelopmentBase\\openspec\\changes\\add-csv-export\\proposal.md",
+    "specs": "C:\\Users\\tiwar\\.gemini\\antigravity\\scratch\\SpecDrivenDevelopmentBase\\openspec\\changes\\add-csv-export\\specs\\**\\*.md",
+    "design": "C:\\Users\\tiwar\\.gemini\\antigravity\\scratch\\SpecDrivenDevelopmentBase\\openspec\\changes\\add-csv-export\\design.md",
+    "tasks": "C:\\Users\\tiwar\\.gemini\\antigravity\\scratch\\SpecDrivenDevelopmentBase\\openspec\\changes\\add-csv-export\\tasks.md"
+  },
+  "progress": {
+    "total": 10,
+    "complete": 10,
+    "remaining": 0
+  },
+  "tasks": [
+    {
+      "id": "1",
+      "description": "1.1 Update `app/main.py`'s `/reports` endpoint to accept an optional `format` query parameter.",
+      "done": true
+    },
+    {
+      "id": "2",
+      "description": "1.2 Refactor the endpoint logic to branch the formatting logic if `format == 'csv'` vs standard JSON output.",
+      "done": true
+    },
+    {
+      "id": "3",
+      "description": "2.1 Fetch the dataset using existing filtering, sorting, and pagination logic intact.",
+      "done": true
+    },
+    {
+      "id": "4",
+      "description": "2.2 Validate and serialize data elements using `ReportPublic.model_dump(mode='json')` to naturally exclude strict internal fields.",
+      "done": true
+    },
+    {
+      "id": "5",
+      "description": "2.3 Utilize `io.StringIO` and `csv.DictWriter` to build the CSV payload.",
+      "done": true
+    },
+    {
+      "id": "6",
+      "description": "2.4 Return a FastAPI `Response` configured with `media_type=\"text/csv\"` containing the generated buffer.",
+      "done": true
+    },
+    {
+      "id": "7",
+      "description": "3.1 Write tests verifying the `/reports?format=csv` route returns HTTP 200 with `text/csv`.",
+      "done": true
+    },
+    {
+      "id": "8",
+      "description": "3.2 Ensure the generated CSV respects standard pagination (`limit=20`) when default.",
+      "done": true
+    },
+    {
+      "id": "9",
+      "description": "3.3 Assert `internal_id` and `owner_email` never leak into the CSV header nor rows.",
+      "done": true
+    },
+    {
+      "id": "10",
+      "description": "3.4 Verify sorting parameters function correctly affecting CSV payload row order.",
+      "done": true
+    }
+  ],
+  "state": "all_done",
+  "instruction": "All tasks are complete! This change is ready to be archived.\nConsider running tests and reviewing the changes before archiving."
+}
