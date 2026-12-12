@@ -1,64 +1,55 @@
-# Reports API
+# Spec-Driven Development Workshop
 
-A small FastAPI service that exposes a paginated `/reports` endpoint backed by a deterministic in-memory dataset.
+This repository contains the work completed during a hands-on workshop exploring **AI-assisted software development using Large Language Models (LLMs)**, with a focus on Spec-Driven Development (SDD).
 
-## Layout
+## About the Workshop
 
-```
-app/
-├── __init__.py
-├── data.py        # Seed dataset (120 rows, deterministic)
-├── models.py      # Pydantic models — internal vs public
-├── reports.py     # Filter / sort / pagination query layer
-└── main.py        # FastAPI HTTP layer
-```
+The workshop introduced different approaches to AI-assisted coding, including:
 
-## Requirements
+- Understanding different approaches to AI-assisted software development.
+- Using Spec-Driven Development to guide an LLM through detailed project requirements.
+- Defining project features, technical requirements, and technology choices.
+- Using structured instructions to guide AI-assisted implementation.
+- Understanding the Git and GitHub workflow, including pushing changes and working with pull requests.
 
-- Python 3.10+
-- pip
+## What is Spec-Driven Development?
 
-## Setup
+Spec-Driven Development is an approach in which a developer defines detailed specifications before implementation.
 
-```bash
-git clone https://github.com/IITMBSMLOps/SpecDrivenDevelopmentBase.git
-cd SpecDrivenDevelopmentBase
+These specifications can describe:
+- Project objectives and requirements.
+- Features and expected behaviour.
+- Technology stack and architectural decisions.
+- Project structure and implementation constraints.
 
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+An LLM can then use these specifications as guidance during the development process.
 
-pip install -e .
-```
+## Workshop Exercise
 
-## Run the API
+As part of the guided workshop, we followed an instructor-led walkthrough to explore this approach using an example Reports API project.
 
-```bash
-uvicorn app.main:app --reload --port 8000
-```
+The repository contains the resulting workshop code, which demonstrates a FastAPI-based application with features such as filtering, sorting, and pagination.
 
-Then hit it from another terminal:
+**Note:** This was a guided learning exercise. The implementation followed the instructor's tutorials and instructions; it was not an independently developed project.
 
-```bash
-curl "http://localhost:8000/health"
-curl "http://localhost:8000/reports?limit=3" | python -m json.tool
-```
+## Key Learning Outcomes
 
-## Endpoints
+Through this workshop, I gained introductory exposure to:
 
-| Method | Path       | Description                                            |
-| ------ | ---------- | ------------------------------------------------------ |
-| GET    | `/health`  | Liveness probe — returns `{"status": "ok"}`.           |
-| GET    | `/reports` | Paginated list of reports with filtering and sorting.  |
+- Specifying software requirements for LLMs.
+- Structuring prompts and development instructions.
+- Understanding specification-driven AI-assisted workflows.
+- Exploring how LLMs can assist with software development.
+- Basic GitHub collaboration workflows, including commits, pushes, and pull requests.
 
-### `GET /reports` query parameters
+## Technologies Explored
 
-| Param        | Type            | Default      | Notes                                            |
-| ------------ | --------------- | ------------ | ------------------------------------------------ |
-| `status`     | enum            | —            | One of `pending`, `approved`, `rejected`, `archived`. |
-| `date_from`  | datetime (ISO)  | —            | Lower bound on `created_at` (inclusive).         |
-| `date_to`    | datetime (ISO)  | —            | Upper bound on `created_at` (inclusive).         |
-| `sort`       | string          | `created_at` | One of `id`, `title`, `status`, `owner`, `amount`, `created_at`. |
-| `descending` | bool            | `true`       | Sort direction.                                  |
-| `offset`     | int (>=0)       | `0`          | Pagination offset.                               |
-| `limit`      | int (1..200)    | `20`         | Page size.                                       |
+- Python
+- FastAPI
+- Pydantic
+- Large Language Models (LLMs)
+- Git and GitHub
 
+---
+
+*This repository is maintained as a learning record from the workshop.*
